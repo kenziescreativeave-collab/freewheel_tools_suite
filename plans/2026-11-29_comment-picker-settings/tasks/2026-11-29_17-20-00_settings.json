@@ -1,0 +1,17 @@
+[
+  {
+    "content": "[settings-1] Inspect wheel palette API and comment picker styles — self",
+    "id": "settings-1",
+    "status": "completed"
+  },
+  {
+    "content": "[settings-2] Add persistent settings, filters, winner handling, and UI controls — self",
+    "id": "settings-2",
+    "status": "completed"
+  },
+  {
+    "content": "[settings-3] Test filter/pick behavior and production build — self",
+    "id": "settings-3",
+    "status": "completed"
+  }
+]

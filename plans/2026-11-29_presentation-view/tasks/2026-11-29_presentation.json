@@ -1,0 +1,27 @@
+[
+  {
+    "content": "[pres-1] Shared layer: Presentation.jsx, presentation.css, WheelStage.jsx, TeamStage.jsx",
+    "id": "pres-1",
+    "status": "completed"
+  },
+  {
+    "content": "[pres-2] Wheel tools (4) wired",
+    "id": "pres-2",
+    "status": "completed"
+  },
+  {
+    "content": "[pres-3] Draw tools (5) wired",
+    "id": "pres-3",
+    "status": "completed"
+  },
+  {
+    "content": "[pres-4] Team tools (2) wired",
+    "id": "pres-4",
+    "status": "completed"
+  },
+  {
+    "content": "[pres-5] Verify: vite build + vitest pass",
+    "id": "pres-5",
+    "status": "completed"
+  }
+]

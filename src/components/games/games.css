@@ -1,0 +1,231 @@
+/* Games & dice tools. Shared by DndDiceRoller, DiceRoller, CoinFlip. */
+
+/* ---------- Shared ---------- */
+.dnd-root, .dice-root, .coin-root { width: 100%; }
+.dice-body, .coin-body { align-items: center; text-align: center; }
+.dice-hint, .coin-hint { font-size: 0.85rem; }
+.dice-roll-btn, .coin-flip-btn { width: 100%; max-width: 320px; }
+.dnd-roll-btn { width: 100%; }
+
+/* ---------- D&D dice roller ---------- */
+.dnd-die-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.dnd-die-btn { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 800; }
+.dnd-tray-wrap { display: flex; flex-direction: column; gap: 8px; }
+.dnd-tray-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dnd-tray { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dnd-tray-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.dnd-tray-name { font-weight: 800; min-width: 44px; font-family: ui-monospace, Consolas, monospace; }
+.dnd-counter { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.dnd-counter-value { min-width: 28px; text-align: center; font-weight: 800; }
+.dnd-expr { font-size: 0.9rem; }
+.dnd-controls { align-items: start; }
+.dnd-mod-input { width: 96px; text-align: center; }
+.dnd-result-head { justify-content: space-between; }
+
+.dnd-group {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px;
+  background: var(--surface-2); border-radius: var(--radius-sm);
+}
+.dnd-group-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dnd-subtotal { color: var(--text); }
+.dnd-faces { display: flex; flex-wrap: wrap; gap: 8px; }
+.dnd-face {
+  min-width: 64px; padding: 8px 10px 6px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  transition: opacity 0.2s ease;
+}
+.dnd-face-sides { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.dnd-face-value { font-size: 1.6rem; font-weight: 900; line-height: 1.1; }
+.dnd-face-sub { font-size: 0.75rem; color: var(--muted); }
+.dnd-face.is-kept { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2) inset; }
+.dnd-face.is-nat20 {
+  border-color: var(--success); color: var(--success);
+  background: color-mix(in srgb, var(--success) 20%, var(--surface));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--success) 45%, transparent);
+}
+.dnd-face.is-nat1 {
+  border-color: var(--danger); color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 20%, var(--surface));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--danger) 45%, transparent);
+}
+.dnd-face.is-dropped { opacity: 0.45; }
+.dnd-face.is-dropped .dnd-face-value { text-decoration: line-through; }
+.dnd-total {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding-top: 10px; border-top: 1px dashed var(--border);
+}
+.dnd-total-value { font-size: 2.6rem; font-weight: 900; color: var(--accent-2); line-height: 1; }
+
+.dnd-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow: auto; }
+.dnd-log-item {
+  display: grid; grid-template-columns: 170px 110px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 8px 10px; background: var(--surface-2); border-radius: var(--radius-sm); font-size: 0.9rem;
+}
+.dnd-log-expr { font-weight: 700; }
+.dnd-log-rolls { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; overflow-wrap: anywhere; }
+.dnd-log-total { font-size: 1.1rem; text-align: right; }
+
+.dnd-stat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.dnd-stat-row {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px 56px; align-items: center; gap: 10px;
+  padding: 8px 12px; background: var(--surface-2); border-radius: var(--radius-sm);
+}
+.dnd-stat-ability { font-weight: 800; letter-spacing: 0.08em; }
+.dnd-stat-dice { display: flex; gap: 6px; flex-wrap: wrap; }
+.dnd-mini {
+  width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border); font-weight: 700; font-size: 0.85rem;
+}
+.dnd-mini.is-dropped { opacity: 0.35; text-decoration: line-through; }
+.dnd-stat-score { font-size: 1.4rem; font-weight: 900; text-align: right; }
+.dnd-stat-mod { text-align: right; font-weight: 700; }
+
+@media (max-width: 640px) {
+  .dnd-log-item { grid-template-columns: 1fr auto; }
+  .dnd-log-item > :nth-child(3) { grid-column: 1 / -1; }
+  .dnd-stat-row { grid-template-columns: 48px minmax(0, 1fr) 44px 44px; }
+}
+
+/* ---------- Pip dice (DiceRoller) ---------- */
+.pd-scene {
+  --die: 88px;
+  --half: calc(var(--die) / 2);
+  position: relative; width: var(--die); height: var(--die);
+  perspective: 700px; margin-bottom: 18px;
+}
+.pd-scene::after {
+  content: ''; position: absolute; left: 12%; right: 12%; bottom: -16px; height: 12px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
+  filter: blur(2px); pointer-events: none;
+}
+.pd-cube {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+.pd-cube.is-tumbling { animation: pd-tumble 0.9s cubic-bezier(0.15, 0.7, 0.2, 1) both; }
+@keyframes pd-tumble {
+  from { transform: rotateX(var(--sx)) rotateY(var(--sy)); }
+  to { transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+}
+.pd-face {
+  position: absolute; inset: 0; border-radius: 16px;
+  display: grid; place-items: center;
+  background: linear-gradient(150deg, #fffdf7 0%, #f1eadb 55%, #d8ccb2 100%);
+  border: 1px solid rgba(70, 50, 25, 0.28);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95), inset 0 -4px 8px rgba(90, 65, 30, 0.22);
+  backface-visibility: hidden;
+}
+.pd-face-1 { transform: translateZ(var(--half)); }
+.pd-face-2 { transform: rotateX(90deg) translateZ(var(--half)); }
+.pd-face-3 { transform: rotateY(90deg) translateZ(var(--half)); }
+.pd-face-4 { transform: rotateY(-90deg) translateZ(var(--half)); }
+.pd-face-5 { transform: rotateX(-90deg) translateZ(var(--half)); }
+.pd-face-6 { transform: rotateY(180deg) translateZ(var(--half)); }
+.pd-pips {
+  width: 72%; height: 72%;
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+}
+.pd-pip { width: 100%; height: 100%; max-width: 22px; max-height: 22px; border-radius: 50%; }
+.pd-pip.is-on {
+  background: radial-gradient(circle at 35% 30%, #ff7a6b 0%, #c81d25 45%, #6e0a10 100%);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.dice-stage {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
+  gap: 22px 28px; min-height: 180px; padding: 18px 0 8px; width: 100%;
+}
+.dice-readout { min-height: 3.5rem; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dice-values { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.dice-value {
+  min-width: 44px; padding: 4px 10px; text-align: center;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-weight: 800; font-size: 1.2rem;
+}
+.dice-total { display: flex; align-items: baseline; gap: 10px; }
+.dice-total-value { font-size: 2.4rem; font-weight: 900; color: var(--accent-2); line-height: 1; }
+
+@media (max-width: 640px) {
+  .pd-scene { --die: 68px; margin-bottom: 14px; }
+  .dice-stage { gap: 16px 18px; }
+}
+
+/* ---------- Coin flip ---------- */
+.coin-stage {
+  width: 100%; height: 240px;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 900px;
+}
+.coin {
+  --size: 170px;
+  --thick: 10px;
+  position: relative; width: var(--size); height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--to));
+}
+.coin.is-flipping { animation: coin-spin 1.4s cubic-bezier(0.22, 0.7, 0.25, 1) both; }
+@keyframes coin-spin {
+  from { transform: rotateX(var(--from)); }
+  to { transform: rotateX(var(--to)); }
+}
+.coin-edge {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(90deg, #7d5a14, #d9b25a 50%, #7d5a14);
+}
+.coin-face {
+  position: absolute; inset: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fff4c9 0%, #e9c15a 38%, #b8862b 78%, #8c6418 100%);
+  box-shadow: inset 0 0 0 8px rgba(120, 80, 20, 0.35), inset 0 0 0 10px rgba(255, 236, 170, 0.45);
+  backface-visibility: hidden;
+}
+.coin-face::before {
+  content: ''; position: absolute; inset: 18px; border-radius: 50%;
+  border: 2px dashed rgba(90, 60, 15, 0.45);
+}
+.coin-heads { transform: translateZ(calc(var(--thick) / 2)); }
+.coin-tails { transform: rotateY(180deg) translateZ(calc(var(--thick) / 2)); }
+.coin-letter {
+  font-family: Georgia, 'Times New Roman', serif; font-size: 96px; font-weight: 700; line-height: 1;
+  color: #6b4a10;
+  text-shadow: 0 1px 0 rgba(255, 250, 220, 0.8), 0 -1px 0 rgba(90, 60, 10, 0.6);
+}
+.coin-readout { min-height: 2.4rem; font-size: 1.5rem; font-weight: 800; text-align: center; }
+.coin-result { color: var(--accent-2); }
+
+.coin-bars { display: flex; flex-direction: column; gap: 10px; }
+.coin-bar-row { display: flex; flex-direction: column; gap: 4px; }
+.coin-bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.coin-bar {
+  height: 10px; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 999px; overflow: hidden;
+}
+.coin-bar-fill { height: 100%; transition: width 0.4s ease; }
+.coin-bar-fill.is-heads { background: #e9c15a; }
+.coin-bar-fill.is-tails { background: var(--accent); }
+
+.coin-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.coin-chip {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+}
+.coin-chip.is-heads { background: #e9c15a; border-color: #b8862b; color: #4a3208; }
+.coin-chip.is-tails { background: var(--surface-2); color: var(--text); }
+
+@media (max-width: 640px) {
+  .coin-stage { height: 200px; }
+  .coin { --size: 140px; }
+  .coin-letter { font-size: 78px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-cube.is-tumbling, .coin.is-flipping { animation: none; }
+  .coin-bar-fill { transition: none; }
+}

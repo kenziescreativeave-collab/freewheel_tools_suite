@@ -1,0 +1,94 @@
+/* Shared styles for Secret Santa (ss-) and Random Number Generator (rng-). */
+
+/* ---------- Secret Santa: organizer ---------- */
+.ss-note { font-size: 0.85rem; margin: 10px 0 0; }
+.ss-error { color: var(--danger); font-size: 0.9rem; margin: 6px 0 0; }
+.ss-hint { font-size: 0.85rem; margin: 6px 0 0; }
+.ss-exclusion-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+.ss-exclusion-form .toggle { padding-bottom: 10px; }
+.ss-exclusion-form .ss-add { justify-self: start; }
+.ss-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.ss-list-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.ss-list-name { font-weight: 700; flex: 1; min-width: 120px; overflow-wrap: anywhere; }
+.ss-arrow { color: var(--accent-2); font-weight: 700; }
+.ss-tag { font-size: 0.75rem; color: var(--muted); }
+.ss-warn {
+  padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.9rem; margin-bottom: 12px;
+  border: 1px solid var(--accent-2); color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+}
+.ss-organizer-list { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.ss-organizer-list-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 4px; }
+
+/* ---------- Secret Santa: personal reveal ---------- */
+.ss-reveal {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 10px; padding: 24px 12px 8px; max-width: 520px; margin: 0 auto;
+}
+.ss-kicker { text-transform: uppercase; letter-spacing: 0.25em; font-size: 0.75rem; font-weight: 700; color: var(--accent-2); margin: 0; }
+.ss-hi { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 900; margin: 0; overflow-wrap: anywhere; }
+.ss-card-button {
+  width: min(300px, 80vw); aspect-ratio: 3 / 4; margin: 10px 0 6px;
+  padding: 0; border: 0; background: none; cursor: pointer; perspective: 1000px;
+  border-radius: var(--radius);
+}
+.ss-card-button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+.ss-card-button:disabled { cursor: default; }
+.ss-card {
+  position: relative; display: block; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ss-card.is-flipped { transform: rotateY(180deg); }
+.ss-card-button.is-rolling .ss-card { animation: ss-shake 0.12s linear infinite; }
+.ss-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 22px; border-radius: var(--radius); border: 2px solid var(--accent-2);
+  box-shadow: var(--shadow); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.ss-face-front {
+  background: repeating-linear-gradient(45deg, var(--accent) 0 14px, #b82c37 14px 28px);
+  color: #fff; font-size: 1.5rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.ss-face-front .ss-gift { font-size: 3.5rem; line-height: 1; }
+.ss-face-back {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent-2) 22%, var(--surface)), var(--surface) 70%);
+  font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 900; overflow-wrap: anywhere;
+}
+.ss-keep { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.04em; margin: 4px 0 0; }
+@keyframes ss-shake {
+  0% { transform: rotate(-1.5deg) translateY(0); }
+  50% { transform: rotate(1.5deg) translateY(-3px); }
+  100% { transform: rotate(-1.5deg) translateY(0); }
+}
+
+/* ---------- Random Number Generator ---------- */
+.rng-error { color: var(--danger); font-size: 0.9rem; margin: 6px 0 0; }
+.rng-controls { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: center; margin-top: 4px; }
+.rng-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.rng-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; max-height: 420px; overflow-y: auto;
+  padding: 4px; align-content: flex-start;
+}
+.rng-chip {
+  min-width: 3.2ch; text-align: center; padding: 6px 10px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.rng-chips.is-large { max-height: none; }
+.rng-chips.is-large .rng-chip {
+  font-size: clamp(1.75rem, 6vw, 2.75rem); padding: 14px 22px; min-width: 4ch;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border-color: var(--accent-2);
+}
+.rng-history { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.rng-history-row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.rng-history-meta { flex: 1; min-width: 180px; }
+.rng-history-title { font-weight: 700; }
+.rng-history-preview { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
